@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KH'S STORE - Beauty & Skincare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KH's Store - Discover trending beauty, skincare, makeup, fragrance and nail products at best prices in Pakistan.">
+<meta name="keywords" content="beauty products, skincare, makeup, fragrance, nails, Pakistan, online store">
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--pink1:#ffe6ef;--pink2:#ffc1d6;--pink3:#ff9fc3;--pink4:#e91e63;
+--deep:#880e4f;--text:#6b2e3c;--shadow:0 8px 20px rgba(233,30,99,.2);
+--glow:0 0 20px rgba(255,182,213,.7);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:radial-gradient(circle at top,#fff,#ffe6ef);color:var(--text);font-size:14px}
+
+/* ===== HEADER ===== */
+header{
+padding:10px 15px;
+display:flex;justify-content:space-between;align-items:center;
+position:sticky;top:0;z-index:100;
+background:rgba(255,255,255,0.95);
+backdrop-filter:blur(8px);
+box-shadow:0 2px 10px rgba(233,30,99,.1);
+}
+.navbar{display:flex;align-items:center;gap:10px}
+.logo-img{width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:var(--glow)}
+.logo-text{font-size:18px;font-weight:700;color:var(--deep)}
+.cart-icon{font-size:22px;cursor:pointer;position:relative}
+.cart-count{
+position:absolute;top:-5px;right:-7px;
+background:red;color:white;border-radius:50%;
+padding:1px 5px;font-size:11px;min-width:18px;text-align:center;
+}
+
+/* ===== ADMIN FLOATING BUTTONS ===== */
+.admin-btn,.pass-btn,.slider-btn{
+position:fixed;right:12px;padding:8px 14px;border:none;border-radius:30px;
+color:#fff;cursor:pointer;display:none;z-index:9999;
+box-shadow:var(--glow);font-size:12px;
+}
+.admin-btn{bottom:15px;background:#d81b60}
+.pass-btn{bottom:58px;background:#4a148c}
+.slider-btn{bottom:101px;background:#00695c}
+
+/* ===== WELCOME ===== */
+.welcome{
+display:flex;justify-content:space-between;align-items:center;
+padding:15px;
+background:linear-gradient(135deg,#fff,#ffe6ef);
+border-radius:0 0 20px 20px;
+box-shadow:var(--shadow);
+}
+.welcome h2{font-size:16px;line-height:1.3}
+.welcome p{font-size:12px;color:#999;margin-top:3px}
+.welcome img{width:70px;height:70px;border-radius:12px;object-fit:cover;box-shadow:var(--glow);flex-shrink:0}
+
+/* ===== AD BANNER ===== */
+.ad-banner{
+padding:8px 15px;background:#fff;text-align:center;
+border-top:1px solid #ffe6ef;border-bottom:1px solid #ffe6ef;
+}
+.ad-label{font-size:10px;color:#bbb;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px}
+
+/* ===== SEARCH ===== */
+.section{padding:12px 15px}
+.search-box{
+width:100%;padding:10px 16px;
+border-radius:25px;border:1.5px solid #f48fb1;
+background:#fff;font-family:Poppins,sans-serif;font-size:14px;
+outline:none;color:var(--text);
+}
+.search-box:focus{border-color:var(--pink4);box-shadow:0 0 0 3px rgba(233,30,99,.1)}
+
+/* ===== CATEGORY GRID ===== */
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.section-title h3{font-size:15px;font-weight:600}
+.category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.category-card{
+background:linear-gradient(135deg,#fff,#fff0f6);
+border-radius:16px;box-shadow:var(--shadow);
+padding:14px 10px;text-align:center;cursor:pointer;
+font-size:13px;font-weight:500;transition:transform .2s;
+border:1.5px solid transparent;
+}
+.category-card:active{transform:scale(0.97)}
+.category-card.active-cat{border-color:var(--pink4);background:linear-gradient(135deg,#fff0f6,#ffe6ef);color:var(--deep);font-weight:600}
+.cat-emoji{font-size:22px;display:block;margin-bottom:5px}
+
+/* ===== HERO SLIDER ===== */
+#heroSlider{
+  display:none;
+  width:100%;
+  padding:10px 15px;
+  position:relative;
+  overflow:hidden;
+}
+#heroSlider .slider-inner{
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(233,30,99,.3);
+  position:relative;
+  width:100%;
+  /* Auto-height based on image */
+  background:#fff0f6;
+}
+
+/* Mobile: portrait/square-ish banner */
+.slide{
+  display:none;
+  width:100%;
+  max-height:320px;
+  object-fit:contain;
+  object-position:center;
+  border-radius:18px;
+  animation:fadeZoom .8s ease;
+  background:#fff0f6;
+}
+div.slide{ max-height:none; background:transparent; }
+.slide.active{display:block}
+@keyframes fadeZoom{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
+.dots{position:absolute;bottom:10px;width:100%;text-align:center;z-index:5}
+.dot{height:9px;width:9px;background:#ffc1d6;display:inline-block;border-radius:50%;margin:0 3px;cursor:pointer;transition:all .2s}
+.dot.active{background:#e91e63;width:22px;border-radius:5px}
+
+/* Tablet: medium banner */
+@media(min-width:480px){
+  .slide{max-height:380px;}
+  #heroSlider{padding:12px 20px;}
+}
+
+/* Small desktop */
+@media(min-width:768px){
+  .slide{
+    max-height:460px;
+    object-fit:contain;
+  }
+  #heroSlider{padding:15px 30px;}
+  #heroSlider .slider-inner{
+    border-radius:22px;
+    box-shadow:0 15px 40px rgba(233,30,99,.35);
+  }
+  .dot{height:10px;width:10px;}
+  .dot.active{width:28px;}
+  .dots{bottom:14px;}
+}
+
+/* Large screen / PC */
+@media(min-width:1024px){
+  .slide{max-height:540px;}
+  #heroSlider{padding:18px 40px;}
+}
+
+/* Very large screen */
+@media(min-width:1400px){
+  .slide{max-height:620px;}
+  #heroSlider{padding:20px 60px;}
+}
+
+/* ===== PRODUCT GRID ===== */
+.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product-card{
+background:linear-gradient(160deg,#fff,#fff0f6);
+border-radius:18px;box-shadow:var(--shadow);
+padding:12px;text-align:center;cursor:pointer;position:relative;transition:transform .2s;
+}
+.product-card:hover{transform:translateY(-3px)}
+.product-card img{width:100%;height:120px;object-fit:contain;border-radius:10px;margin-bottom:8px}
+.product-card h3{font-size:12px;font-weight:600;margin-bottom:4px;line-height:1.3;cursor:pointer}
+.product-name-short{display:block}
+.product-name-more{color:var(--pink4);font-size:11px;cursor:pointer}
+
+/* ===== PRODUCT DETAIL MODAL ===== */
+#productDetailModal{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.5);
+  display:none;align-items:flex-end;justify-content:center;
+  z-index:9997;
+}
+.product-detail-box{
+  background:#fff;width:100%;max-width:500px;
+  border-radius:24px 24px 0 0;
+  max-height:92vh;overflow-y:auto;
+  padding:0 0 30px 0;
+  animation:slideUp .3s ease;
+}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.pd-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;
+  border-bottom:1px solid #ffe6ef;
+  position:sticky;top:0;background:#fff;z-index:5;
+}
+.pd-header h3{font-size:15px;color:var(--deep);font-weight:700}
+.pd-close{background:none;border:none;font-size:22px;cursor:pointer;color:#999}
+.pd-img{width:100%;max-height:260px;object-fit:contain;background:#fff0f6;padding:16px}
+.pd-body{padding:16px}
+.pd-name{font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.4}
+.pd-price{font-size:20px;font-weight:700;color:var(--pink4);margin-bottom:14px}
+.pd-badge{display:inline-block;background:#e91e63;color:#fff;padding:3px 10px;border-radius:12px;font-size:11px;margin-bottom:10px}
+.pd-actions{display:flex;gap:10px;margin-bottom:20px}
+.pd-actions .btn{flex:1;padding:12px;font-size:13px;border-radius:16px}
+.pd-suggestions{padding:0 16px}
+.pd-suggestions h4{font-size:13px;font-weight:600;color:var(--deep);margin-bottom:10px}
+.suggestion-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.suggestion-scroll::-webkit-scrollbar{display:none}
+.suggestion-item{
+  min-width:100px;background:linear-gradient(160deg,#fff,#fff0f6);
+  border-radius:14px;box-shadow:var(--shadow);
+  padding:8px;text-align:center;cursor:pointer;flex-shrink:0;
+  border:1.5px solid transparent;transition:border-color .2s;
+}
+.suggestion-item:hover{border-color:var(--pink4)}
+.suggestion-item img{width:80px;height:70px;object-fit:contain;border-radius:8px;margin-bottom:5px}
+.suggestion-item p{font-size:10px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:3px}
+.suggestion-item span{font-size:11px;color:var(--pink4);font-weight:700}
+.product-price{font-size:13px;font-weight:700;color:var(--pink4);margin-bottom:8px}
+.badge{position:absolute;top:8px;left:8px;background:#e91e63;color:#fff;padding:3px 8px;border-radius:12px;font-size:10px;font-weight:600}
+.btn{
+background:linear-gradient(45deg,var(--pink3),var(--pink4));
+border:none;color:#fff;padding:6px 10px;border-radius:14px;
+cursor:pointer;font-size:11px;margin:2px;font-family:Poppins,sans-serif;
+}
+.btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+
+/* ===== IN-FEED AD ===== */
+.ad-infeed{
+grid-column:1/-1;background:#fff;border-radius:16px;padding:10px;
+text-align:center;border:1px dashed #ffc1d6;min-height:90px;
+display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;
+}
+
+/* ===== SECRET ADMIN AREA (logo tap) ===== */
+#tapOverlay{position:absolute;top:0;left:0;width:100%;height:100%;cursor:pointer;z-index:10}
+
+/* ===== MODAL (base) ===== */
+.modal{
+position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(255,192,203,.6);
+display:none;align-items:center;justify-content:center;
+z-index:9998;padding:15px;
+}
+.box{
+background:#fff;padding:20px;border-radius:18px;
+width:100%;max-width:320px;
+box-shadow:0 20px 50px rgba(233,30,99,.3);
+max-height:90vh;overflow-y:auto;
+}
+.box h3{margin-bottom:12px;color:var(--deep);font-size:16px}
+.box input,.box select{
+width:100%;padding:9px 12px;
+border:1.5px solid #f48fb1;border-radius:12px;
+margin:5px 0;font-family:Poppins,sans-serif;font-size:13px;outline:none;
+}
+.box input:focus,.box select:focus{border-color:var(--pink4)}
+
+/* ===== CART ===== */
+#cartModal .box{max-width:340px}
+.cart-item-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #ffe6ef;font-size:13px}
+
+/* ===== PAGE MODALS (About / Privacy) ===== */
+.page-modal{
+position:fixed;top:0;left:0;width:100%;height:100%;
+background:#fff;z-index:9999;display:none;flex-direction:column;
+overflow-y:auto;
+}
+.page-modal-header{
+padding:15px;display:flex;align-items:center;gap:12px;
+background:#fff;border-bottom:1px solid #ffe6ef;
+position:sticky;top:0;z-index:10;
+}
+.page-modal-header h2{font-size:16px;color:var(--deep);font-weight:700}
+.back-btn{
+background:none;border:none;font-size:22px;cursor:pointer;color:var(--pink4);padding:0;
+}
+.page-content{padding:20px 15px;line-height:1.8;color:#444}
+.page-content h3{color:var(--deep);margin:18px 0 8px;font-size:15px}
+.page-content p{font-size:13px;margin-bottom:10px}
+.page-content ul{font-size:13px;padding-left:20px;margin-bottom:10px}
+.page-content ul li{margin-bottom:5px}
+
+/* ===== FOOTER ===== */
+footer{
+background:linear-gradient(135deg,var(--deep),#c2185b);
+color:#fff;padding:20px 15px;text-align:center;
+margin-top:20px;
+}
+.footer-links{display:flex;justify-content:center;gap:20px;margin-bottom:12px;flex-wrap:wrap}
+.footer-links a{color:#ffc1d6;text-decoration:none;font-size:13px;cursor:pointer}
+.footer-links a:hover{color:#fff}
+.footer-copy{font-size:11px;color:#ffc1d6;opacity:0.8}
+
+/* ===== SECRET TAP INDICATOR ===== */
+#tapDots{display:flex;gap:5px;margin-top:6px;justify-content:center}
+.tap-dot{width:7px;height:7px;border-radius:50%;background:#ffc1d6;transition:background .2s}
+.tap-dot.lit{background:#e91e63}
+
+/* ===== RESPONSIVE ===== */
+@media(min-width:480px){
+.category-grid{grid-template-columns:repeat(4,1fr)}
+.product-card img{height:150px}
+.product-card h3{font-size:13px}
+}
+@media(min-width:768px){
+.product-grid{grid-template-columns:repeat(3,1fr)}
+header{padding:12px 30px}
+.welcome{padding:20px 30px}
+.welcome img{width:100px;height:100px}
+.section{padding:15px 30px}
+}
+@media(min-width:1024px){
+.product-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+<div class="navbar" style="position:relative">
+  <div style="position:relative">
+    <img src="hero.png" class="logo-img" alt="KH Store" id="logoImg">
+    <div id="tapOverlay" onclick="handleLogoTap()"></div>
+  </div>
+  <div>
+    <div class="logo-text">KH's Store</div>
+    <div id="tapDots">
+      <div class="tap-dot" id="td1"></div>
+      <div class="tap-dot" id="td2"></div>
+      <div class="tap-dot" id="td3"></div>
+      <div class="tap-dot" id="td4"></div>
+      <div class="tap-dot" id="td5"></div>
+    </div>
+  </div>
+</div>
+<div class="cart-icon" onclick="openCart()">🛒
+  <span id="cartCount" class="cart-count">0</span>
+</div>
+</header>
+
+<!-- ===== WELCOME ===== -->
+<section class="welcome">
+<div>
+  <h2>Welcome to KH's Store ✨</h2>
+  <p>Trending beauty products</p>
+</div>
+<img src="hero.png" alt="KH Store">
+</section>
+
+
+
+<!-- ===== HERO SLIDER ===== -->
+<section id="heroSlider">
+<div class="slider-inner">
+  <img src="hero1.png" class="slide active" alt="Banner 1">
+  <img src="hero2.png" class="slide" alt="Banner 2">
+  <img src="hero3.png" class="slide" alt="Banner 3">
+  <div class="dots" id="dots"></div>
+</div>
+</section>
+
+<!-- ===== SEARCH ===== -->
+<section class="section">
+<input type="text" id="searchInput" class="search-box" placeholder="🔍 Search product..." onkeyup="renderProducts()">
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section">
+<div class="section-title">
+  <h3>Shop by Category</h3>
+  <span style="cursor:pointer;font-size:12px;color:var(--pink4)" onclick="filterCategory('All')">View All →</span>
+</div>
+<div class="category-grid">
+  <div class="category-card" onclick="filterCategory('Skincare')" id="cat-Skincare"><span class="cat-emoji">🧴</span>Skincare</div>
+  <div class="category-card" onclick="filterCategory('Makeup')" id="cat-Makeup"><span class="cat-emoji">💄</span>Makeup</div>
+  <div class="category-card" onclick="filterCategory('Fragrance')" id="cat-Fragrance"><span class="cat-emoji">🌸</span>Fragrance</div>
+  <div class="category-card" onclick="filterCategory('Nails')" id="cat-Nails"><span class="cat-emoji">💅</span>Nails</div>
+</div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="section">
+<div id="products" class="product-grid"></div>
+</section>
+
+
+
+<!-- ===== PRODUCT DETAIL MODAL ===== -->
+<div id="productDetailModal" onclick="closePDifOutside(event)">
+<div class="product-detail-box" id="productDetailBox">
+  <div class="pd-header">
+    <h3>Product Detail</h3>
+    <button class="pd-close" onclick="closeProductDetail()">✕</button>
+  </div>
+  <img id="pdImg" src="" alt="" class="pd-img">
+  <div class="pd-body">
+    <div id="pdBadge"></div>
+    <div id="pdName" class="pd-name"></div>
+    <div id="pdPrice" class="pd-price"></div>
+    <div class="pd-actions">
+      <button class="btn" id="pdCartBtn" onclick="pdAddToCart()">🛒 Add to Cart</button>
+      <a id="pdBuyLink" href="#" target="_blank">
+        <button class="btn" style="background:linear-gradient(45deg,#ff6b35,#e91e63)">Buy Now →</button>
+      </a>
+    </div>
+  </div>
+  <div class="pd-suggestions">
+    <h4>✨ Similar Products</h4>
+    <div class="suggestion-scroll" id="pdSuggestions"></div>
+  </div>
+</div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+<div class="footer-links">
+  <a onclick="openAbout()">About Us</a>
+  <a onclick="openPrivacy()">Privacy Policy</a>
+  <a onclick="openContact()">Contact</a>
+</div>
+<div class="footer-copy">© 2025 KH's Store. All rights reserved.</div>
+</footer>
+
+<!-- ===== ADMIN BUTTONS (shown after login) ===== -->
+<button class="admin-btn" id="adminBtn" onclick="openAdmin()">➕ Add Product</button>
+<button class="pass-btn" id="passBtn" onclick="openPass()">🔑 Password</button>
+<button class="slider-btn" id="sliderBtn" onclick="toggleSlider()">🖼 Slider</button>
+<button class="slider-btn" id="bannerBtn" onclick="openBannerManager()" style="bottom:144px;background:#6a1b9a;display:none">🖼️ Banners</button>
+
+
+<!-- ===== BANNER MANAGER MODAL ===== -->
+<div class="modal" id="bannerModal">
+<div class="box" style="max-width:400px">
+  <h3>🖼️ Banner Manager</h3>
+  <p style="font-size:11px;color:#aaa;margin-bottom:8px">Max 5 banners upload kar saktay hain</p>
+
+  <!-- Tips box -->
+  <div style="background:#fff0f6;border-radius:10px;padding:10px;margin-bottom:12px;border:1px solid #ffc1d6">
+    <p style="font-size:11px;color:#c2185b;font-weight:600;margin-bottom:4px">📐 Best Image Size Guide:</p>
+    <p style="font-size:10px;color:#888;line-height:1.6">
+      📱 <b>Mobile</b>: 800×500 px (landscape)<br>
+      💻 <b>PC/Desktop</b>: 1400×400 px (wide)<br>
+      ✅ Auto-adjust hoga har device pe<br>
+      💡 Center mein important content rakhein
+    </p>
+  </div>
+
+  <div id="bannerPreviewList" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px"></div>
+
+  <label style="display:block;background:linear-gradient(45deg,#ff9fc3,#e91e63);color:#fff;text-align:center;padding:10px;border-radius:14px;cursor:pointer;font-size:13px">
+    📁 Banner Image Select karein
+    <input type="file" id="bannerFileInput" accept="image/*" multiple style="display:none" onchange="handleBannerUpload(this)">
+  </label>
+
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="btn" style="flex:1;padding:10px" onclick="saveBanners()">✅ Save Banners</button>
+    <button class="btn" style="flex:1;padding:10px;background:#aaa" onclick="closeModal('bannerModal')">Cancel</button>
+  </div>
+</div>
+</div>
+
+<!-- ===== SECRET ADMIN LOGIN MODAL ===== -->
+<div class="modal" id="loginModal">
+<div class="box">
+  <h3>🔐 Admin Login</h3>
+  <p style="font-size:11px;color:#aaa;margin-bottom:10px">Enter your admin password</p>
+  <div style="display:flex;align-items:center;gap:6px">
+    <input type="password" id="ownerPass" placeholder="Password" style="flex:1;margin:0">
+    <span onclick="togglePass('ownerPass',this)" style="cursor:pointer;font-size:18px">👁</span>
+  </div>
+  <button class="btn" style="width:100%;margin-top:10px;padding:10px" onclick="checkLogin()">Login</button>
+  <button class="btn" style="width:100%;padding:8px;background:#ddd;color:#666;margin-top:5px" onclick="closeModal('loginModal')">Cancel</button>
+</div>
+</div>
+
+<!-- ===== ADD PRODUCT MODAL ===== -->
+<div class="modal" id="adminModal">
+<div class="box">
+  <h3>➕ Add Product</h3>
+  <input id="pname" placeholder="Product Name">
+  <select id="pcat">
+    <option>Skincare</option><option>Makeup</option>
+    <option>Fragrance</option><option>Nails</option>
+  </select>
+  <select id="ptrend">
+    <option value="yes">⭐ Trending</option>
+    <option value="no">Normal</option>
+  </select>
+  <input type="file" id="pimg" accept="image/*">
+  <input id="pprice" placeholder="Price (e.g. Rs. 1500)">
+  <input id="plink" placeholder="Affiliate / Buy Link">
+  <!-- Banner toggle -->
+  <div style="display:flex;align-items:center;justify-content:space-between;background:#fff0f6;border:1px solid #ffc1d6;border-radius:12px;padding:10px 14px;margin:6px 0">
+    <div>
+      <div style="font-size:13px;font-weight:600;color:var(--deep)">🖼️ Banner pe Show karein?</div>
+      <div style="font-size:11px;color:#aaa;margin-top:2px">Home slider mein is product ki image show hogi</div>
+    </div>
+    <label style="position:relative;display:inline-block;width:42px;height:24px;flex-shrink:0">
+      <input type="checkbox" id="pshowbanner" style="opacity:0;width:0;height:0">
+      <span onclick="toggleBannerSwitch()" id="bannerSwitchTrack" style="position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ddd;border-radius:24px;transition:.3s">
+        <span id="bannerSwitchThumb" style="position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.3s"></span>
+      </span>
+    </label>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <button class="btn" style="flex:1;padding:10px" onclick="saveProduct()">Save</button>
+    <button class="btn" style="flex:1;padding:10px;background:#aaa" onclick="closeModal('adminModal')">Cancel</button>
+  </div>
+</div>
+</div>
+
+<!-- ===== CHANGE PASSWORD MODAL ===== -->
+<div class="modal" id="passModal">
+<div class="box">
+  <h3>🔑 Change Password</h3>
+  <div style="display:flex;align-items:center;gap:6px">
+    <input type="password" id="oldPass" placeholder="Old Password" style="flex:1;margin:0">
+    <span onclick="togglePass('oldPass',this)" style="cursor:pointer;font-size:18px">👁</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;margin-top:6px">
+    <input type="password" id="newPass" placeholder="New Password" style="flex:1;margin:0">
+    <span onclick="togglePass('newPass',this)" style="cursor:pointer;font-size:18px">👁</span>
+  </div>
+  <button class="btn" style="width:100%;margin-top:10px;padding:10px" onclick="changePassword()">Save</button>
+</div>
+</div>
+
+<!-- ===== CART MODAL ===== -->
+<div class="modal" id="cartModal">
+<div class="box">
+  <h3>🛒 Your Cart</h3>
+  <div id="cartItems" style="max-height:250px;overflow-y:auto;margin:10px 0"></div>
+  <h4 style="color:var(--pink4);margin:8px 0">Total: <span id="cartTotal">0</span></h4>
+  <div style="display:flex;gap:8px">
+    <button class="btn" style="flex:1;padding:10px" onclick="checkout()">Checkout</button>
+    <button class="btn" style="flex:1;padding:10px;background:#aaa" onclick="closeModal('cartModal')">Close</button>
+  </div>
+</div>
+</div>
+
+<!-- ===== ABOUT US PAGE ===== -->
+<div class="page-modal" id="aboutPage">
+<div class="page-modal-header">
+  <button class="back-btn" onclick="closePageModal('aboutPage')">←</button>
+  <h2>About Us</h2>
+</div>
+<div class="page-content">
+  <p>Welcome to <strong>KH's Store</strong> — your trusted destination for premium beauty and skincare products in Pakistan.</p>
+  
+  <h3>🌸 Our Story</h3>
+  <p>KH's Store was founded with one simple goal: to make high-quality beauty products accessible to everyone. We curate the best skincare, makeup, fragrance, and nail products so you don't have to search anywhere else.</p>
+
+  <h3>💄 What We Offer</h3>
+  <ul>
+    <li>Skincare — moisturizers, serums, face wash</li>
+    <li>Makeup — foundation, lipstick, eye products</li>
+    <li>Fragrance — perfumes and body mists</li>
+    <li>Nails — nail polish, gel, nail art</li>
+  </ul>
+
+  <h3>✨ Why Choose Us</h3>
+  <ul>
+    <li>Only trending & best-reviewed products</li>
+    <li>Safe affiliate links to trusted sellers</li>
+    <li>Updated regularly with new arrivals</li>
+    <li>Easy to browse on mobile</li>
+  </ul>
+
+  <h3>📩 Contact Us</h3>
+  <p>For any queries or product suggestions, feel free to reach out via our Contact page.</p>
+
+
+</div>
+</div>
+
+<!-- ===== PRIVACY POLICY PAGE ===== -->
+<div class="page-modal" id="privacyPage">
+<div class="page-modal-header">
+  <button class="back-btn" onclick="closePageModal('privacyPage')">←</button>
+  <h2>Privacy Policy</h2>
+</div>
+<div class="page-content">
+  <p><em>Last updated: January 2025</em></p>
+  <p>KH's Store ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and share information when you visit our website.</p>
+
+  <h3>1. Information We Collect</h3>
+  <p>We do not collect personal information directly. However, third-party services used on this site may collect data:</p>
+  <ul>
+    <li><strong>Google AdSense:</strong> May use cookies to show personalized ads based on your browsing history.</li>
+    <li><strong>Google Firebase:</strong> Used to store product data for the store. No personal user data is stored.</li>
+    <li><strong>Browser LocalStorage:</strong> Used to save your cart items locally on your device only.</li>
+  </ul>
+
+  <h3>2. Cookies</h3>
+  <p>This site uses cookies primarily through Google AdSense to deliver relevant advertisements. You can control cookie settings through your browser settings. Disabling cookies may affect the ads you see but will not affect store functionality.</p>
+
+  <h3>3. Google AdSense & Third-Party Ads</h3>
+  <p>We use Google AdSense to display advertisements. Google, as a third-party vendor, uses cookies to serve ads based on your prior visits to this website or other websites. You can opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" style="color:var(--pink4)">Google Ads Settings</a>.</p>
+
+  <h3>4. Affiliate Links</h3>
+  <p>Some product links on this website are affiliate links. This means if you click and make a purchase, we may earn a small commission at no extra cost to you. We only recommend products we believe are of high quality.</p>
+
+  <h3>5. Children's Privacy</h3>
+  <p>This website is not directed to children under 13. We do not knowingly collect personal information from children.</p>
+
+  <h3>6. Links to Other Websites</h3>
+  <p>Our site contains links to external websites (affiliate links). We are not responsible for the privacy practices of those sites. We recommend reading their privacy policies.</p>
+
+  <h3>7. Changes to This Policy</h3>
+  <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated date.</p>
+
+  <h3>8. Contact Us</h3>
+  <p>If you have any questions about this Privacy Policy, please contact us through our Contact page.</p>
+</div>
+</div>
+
+<!-- ===== CONTACT PAGE ===== -->
+<div class="page-modal" id="contactPage">
+<div class="page-modal-header">
+  <button class="back-btn" onclick="closePageModal('contactPage')">←</button>
+  <h2>Contact Us</h2>
+</div>
+<div class="page-content">
+  <p>We'd love to hear from you! Reach out for product suggestions, feedback, or any queries.</p>
+
+  <h3>📧 Email</h3>
+  <p><a href="mailto:khsstore69@gmail.com" style="color:var(--pink4)">khsstore69@gmail.com</a></p>
+
+  <h3>📱 WhatsApp</h3>
+  <p><a href="https://wa.me/923264930115" target="_blank" style="color:var(--pink4)">+92 326 4930115</a><br>
+  <em style="font-size:12px;color:#aaa">(03264930115)</em></p>
+
+  <h3>📸 Instagram</h3>
+  <p><a href="https://instagram.com/khsstore" target="_blank" style="color:var(--pink4)">@khsstore</a><br>
+  <em style="font-size:12px;color:#aaa">(khsstore69)</em></p>
+
+  <div style="background:#fff0f6;border-radius:14px;padding:15px;margin-top:20px;border:1px solid #ffc1d6">
+    <p style="font-size:13px;color:var(--deep)">💬 Usually reply within 24 hours. For product inquiries, please mention the product name.</p>
+  </div>
+</div>
+</div>
+
+<!-- ===== FIREBASE ===== -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+<script>
+// ============================================
+//  FIREBASE SETUP
+// ============================================
+const firebaseConfig={
+  apiKey:"AIzaSyBTf-KKDI-uAHw577NvxGWkfcAEmomiTqw",
+  authDomain:"khsstore-9140d.firebaseapp.com",
+  projectId:"khsstore-9140d",
+  storageBucket:"khsstore-9140d.firebasestorage.app",
+  messagingSenderId:"376101286755",
+  appId:"1:376101286755:web:13257141e0244721185956",
+  measurementId:"G-9R6TS2E8VV"
+};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore();
+const auth=firebase.auth();
+
+// ============================================
+//  STATE
+// ============================================
+let isOwner=false;
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+let currentCategory="All";
+let sliderEnabled=localStorage.getItem("sliderEnabled")==="true";
+let slideIndex=0,slideTimer;
+
+// ============================================
+//  SECRET ADMIN LOGIN - Logo ko 5 baar tap karo
+//  (koi bhi normal user yeh nahi karta)
+// ============================================
+let tapCount=0;
+let tapTimer=null;
+
+function handleLogoTap(){
+  tapCount++;
+  // Light up dots
+  for(let i=1;i<=5;i++){
+    let d=document.getElementById("td"+i);
+    if(i<=tapCount)d.classList.add("lit");
+  }
+  // Reset timer
+  clearTimeout(tapTimer);
+  tapTimer=setTimeout(()=>{
+    tapCount=0;
+    for(let i=1;i<=5;i++)document.getElementById("td"+i).classList.remove("lit");
+  },2000);
+
+  if(tapCount>=5){
+    tapCount=0;
+    clearTimeout(tapTimer);
+    for(let i=1;i<=5;i++)document.getElementById("td"+i).classList.remove("lit");
+    // Show login
+    document.getElementById("loginModal").style.display="flex";
+  }
+}
+
+// ============================================
+//  MODAL HELPERS
+// ============================================
+function closeModal(id){document.getElementById(id).style.display="none"}
+function openAbout(){document.getElementById("aboutPage").style.display="flex"}
+function openPrivacy(){document.getElementById("privacyPage").style.display="flex"}
+function openContact(){document.getElementById("contactPage").style.display="flex"}
+function closePageModal(id){document.getElementById(id).style.display="none"}
+
+function togglePass(id,el){
+  let inp=document.getElementById(id);
+  inp.type=inp.type==="password"?"text":"password";
+  el.innerText=inp.type==="password"?"👁":"🙈";
+}
+
+function openAdmin(){document.getElementById("adminModal").style.display="flex"}
+function openPass(){document.getElementById("passModal").style.display="flex"}
+
+// ============================================
+//  ADMIN LOGIN - Password Firebase se aata hai
+//  Default password: kh2025 (pehli dafa)
+// ============================================
+async function checkLogin(){
+  let enteredPass = document.getElementById("ownerPass").value;
+  if(!enteredPass){alert("Password daalen");return;}
+
+  // Step 1: Firestore se stored password check karo
+  let storedPass = "kh2025";
+  try{
+    let doc = await db.collection("settings").doc("owner").get();
+    if(doc.exists) storedPass = doc.data().password;
+  } catch(e){
+    storedPass = localStorage.getItem("adminPass") || "kh2025";
+  }
+
+  if(enteredPass !== storedPass){
+    alert("❌ Wrong password. Try again.");
+    return;
+  }
+
+  // Step 2: Firebase Auth se anonymous login - taki write permission mile
+  try{
+    await auth.signInAnonymously();
+  } catch(e){
+    console.log("Auth failed, continuing anyway:", e);
+  }
+
+  // Step 3: Admin unlock
+  isOwner=true;
+  document.getElementById("adminBtn").style.display="block";
+  document.getElementById("passBtn").style.display="block";
+  document.getElementById("sliderBtn").style.display="block";
+  document.getElementById("bannerBtn").style.display="block";
+  closeModal("loginModal");
+  document.getElementById("ownerPass").value="";
+  renderProducts();
+  alert("✅ Admin Login Successful!");
+}
+
+async function changePassword(){
+  let enteredOld = document.getElementById("oldPass").value;
+  let np=document.getElementById("newPass").value;
+  if(!enteredOld){alert("Purana password daalen");return;}
+  if(np.length<4){alert("Password kam az kam 4 characters ka hona chahiye");return;}
+  try{
+    let doc=await db.collection("settings").doc("owner").get();
+    let pass=doc.exists?doc.data().password:"kh2025";
+    if(enteredOld!==pass){alert("❌ Purana password galat hai");return;}
+    await db.collection("settings").doc("owner").set({password:np});
+    localStorage.setItem("adminPass", np);
+    alert("✅ Password successfully change ho gaya!");
+    closeModal("passModal");
+    document.getElementById("oldPass").value="";
+    document.getElementById("newPass").value="";
+  } catch(e){
+    let localPass = localStorage.getItem("adminPass") || "kh2025";
+    if(enteredOld!==localPass){alert("❌ Purana password galat hai");return;}
+    localStorage.setItem("adminPass", np);
+    alert("✅ Password successfully change ho gaya! (Locally saved)");
+    closeModal("passModal");
+    document.getElementById("oldPass").value="";
+    document.getElementById("newPass").value="";
+  }
+}
+
+// ============================================
+//  PRODUCTS
+// ============================================
+async function saveProduct(){
+  let nm=document.getElementById("pname").value.trim();
+  let file=document.getElementById("pimg").files[0];
+  if(!nm){alert("Enter product name");return;}
+  if(!file){alert("Select product image");return;}
+  let showBanner=document.getElementById("pshowbanner").checked;
+  let r=new FileReader();
+  r.onload=async e=>{
+    // Compress before saving
+    let compressed = await compressImage(file, 800, 0.75);
+    await db.collection("products").add({
+      name:nm,
+      category:document.getElementById("pcat").value,
+      trending:document.getElementById("ptrend").value,
+      img:compressed,
+      price:document.getElementById("pprice").value,
+      link:document.getElementById("plink").value,
+      showOnBanner: showBanner
+    });
+    closeModal("adminModal");
+    // Reset form
+    document.getElementById("pname").value="";
+    document.getElementById("pprice").value="";
+    document.getElementById("plink").value="";
+    document.getElementById("pshowbanner").checked=false;
+    resetBannerSwitch();
+    renderProducts();
+    loadProductBanners();
+    alert("✅ Product added!");
+  };
+  r.readAsDataURL(file);
+}
+
+async function deleteProduct(id){
+  if(!confirm("Delete this product?"))return;
+  await db.collection("products").doc(id).delete();
+  renderProducts();
+}
+
+// ============================================
+//  CART
+// ============================================
+function saveCart(){localStorage.setItem("cart",JSON.stringify(cart));updateCartCount()}
+function updateCartCount(){document.getElementById("cartCount").innerText=cart.reduce((a,b)=>a+b.qty,0)}
+function addToCart(p){
+  let f=cart.find(i=>i.name===p.name);
+  if(f)f.qty++;else cart.push({...p,qty:1});
+  saveCart();
+  let btn=event.target;
+  let orig=btn.innerText;
+  btn.innerText="✓ Added!";
+  setTimeout(()=>{btn.innerText=orig},1200);
+}
+function openCart(){document.getElementById("cartModal").style.display="flex";renderCart()}
+function renderCart(){
+  let ci=document.getElementById("cartItems");
+  ci.innerHTML="";let t=0;
+  if(!cart.length){ci.innerHTML='<p style="color:#aaa;text-align:center;padding:10px">Cart is empty 🛒</p>';return;}
+  cart.forEach((p,i)=>{
+    let price=parseFloat(p.price.replace(/[^0-9.]/g,""))||0;
+    t+=p.qty*price;
+    ci.innerHTML+=`
+    <div class="cart-item-row">
+      <span>${p.name} × ${p.qty}</span>
+      <button onclick="removeFromCart(${i})" style="background:none;border:none;cursor:pointer;color:red">❌</button>
+    </div>`;
+  });
+  document.getElementById("cartTotal").innerText="Rs. "+t.toFixed(0);
+}
+function removeFromCart(i){cart.splice(i,1);saveCart();renderCart()}
+function checkout(){if(cart.length)window.open(cart[0].link,"_blank")}
+
+// ============================================
+//  FILTER & RENDER
+// ============================================
+function filterCategory(cat){
+  currentCategory=cat;
+  document.querySelectorAll(".category-card").forEach(c=>c.classList.remove("active-cat"));
+  let el=document.getElementById("cat-"+cat);
+  if(el)el.classList.add("active-cat");
+  renderProducts();
+}
+
+// ============================================
+//  PRODUCT DETAIL (Amazon style open)
+// ============================================
+let currentPDProduct = null;
+
+async function openProduct(idx){
+  let p = (typeof idx === "number") ? _products[idx] : idx;
+  if(!p) return;
+  currentPDProduct = p;
+  document.getElementById("pdImg").src = p.img;
+  document.getElementById("pdImg").alt = p.name;
+  document.getElementById("pdName").innerText = p.name;
+  document.getElementById("pdPrice").innerText = p.price||"";
+  document.getElementById("pdBadge").innerHTML = p.trending==="yes"?'<div class="pd-badge">🔥 Hot & Trending</div>':"";
+  document.getElementById("pdBuyLink").href = p.link||"#";
+  document.getElementById("productDetailModal").style.display="flex";
+  document.body.style.overflow="hidden";
+
+  // Load same-category suggestions
+  let sug = document.getElementById("pdSuggestions");
+  sug.innerHTML = '<span style="color:#ccc;font-size:12px">Loading...</span>';
+  try{
+    let snap = await db.collection("products").where("category","==",p.category).get();
+    sug.innerHTML="";
+    let added=0;
+    // Store suggestion products in a temp array
+    let sugProds=[];
+    snap.forEach(doc=>{
+      let sp=doc.data();
+      if(sp.name===p.name||added>=8)return;
+      sugProds.push({...sp,id:doc.id});
+      added++;
+    });
+    if(sugProds.length===0){
+      sug.innerHTML='<span style="color:#ccc;font-size:12px">No similar products</span>';
+      return;
+    }
+    // Store suggestions globally for onclick
+    window._sugProds = sugProds;
+    sugProds.forEach((sp,i)=>{
+      let tn=truncateName(sp.name);
+      sug.innerHTML+=`
+      <div class="suggestion-item" onclick="openSugProduct(${i})">
+        <img src="${sp.img}" alt="${sp.name}">
+        <p>${tn.short}</p>
+        <span>${sp.price||""}</span>
+      </div>`;
+    });
+  }catch(e){ sug.innerHTML='<span style="color:#ccc;font-size:12px">Could not load</span>'; }
+}
+
+function openSugProduct(i){
+  let p = window._sugProds && window._sugProds[i];
+  if(p) openProduct(p);
+}
+
+function closeProductDetail(){
+  document.getElementById("productDetailModal").style.display="none";
+  document.body.style.overflow="";
+  currentPDProduct=null;
+}
+
+function closePDifOutside(e){
+  if(e.target.id==="productDetailModal") closeProductDetail();
+}
+
+function pdAddToCart(){
+  if(!currentPDProduct)return;
+  let f=cart.find(i=>i.name===currentPDProduct.name);
+  if(f)f.qty++;else cart.push({...currentPDProduct,qty:1});
+  saveCart();
+  let btn=document.getElementById("pdCartBtn");
+  btn.innerText="✓ Added!";
+  setTimeout(()=>{btn.innerText="🛒 Add to Cart"},1400);
+}
+
+// ============================================
+//  BANNER SWITCH TOGGLE (Add product form)
+// ============================================
+function toggleBannerSwitch(){
+  let cb=document.getElementById("pshowbanner");
+  cb.checked=!cb.checked;
+  let track=document.getElementById("bannerSwitchTrack");
+  let thumb=document.getElementById("bannerSwitchThumb");
+  if(cb.checked){
+    track.style.background="var(--pink4)";
+    thumb.style.left="21px";
+  } else {
+    track.style.background="#ddd";
+    thumb.style.left="3px";
+  }
+}
+function resetBannerSwitch(){
+  document.getElementById("pshowbanner").checked=false;
+  document.getElementById("bannerSwitchTrack").style.background="#ddd";
+  document.getElementById("bannerSwitchThumb").style.left="3px";
+}
+
+// ============================================
+//  AUTO LOAD PRODUCT BANNERS (showOnBanner=true)
+// ============================================
+window._bannerProducts = {};
+
+async function loadProductBanners(){
+  try{
+    let snap=await db.collection("products").where("showOnBanner","==",true).get();
+    let inner=document.querySelector("#heroSlider .slider-inner");
+    inner.querySelectorAll(".slide.prod-banner").forEach(s=>s.remove());
+    if(snap.empty){ return; }
+
+    snap.forEach(function(doc){
+      let p=Object.assign({},doc.data(),{id:doc.id});
+      let key="pb_"+doc.id;
+      window._bannerProducts[key]=p;
+
+      let wrapper=document.createElement("div");
+      wrapper.className="slide prod-banner";
+      wrapper.style.cssText="cursor:pointer;position:relative;";
+      wrapper.setAttribute("data-pkey",key);
+      wrapper.onclick=function(){
+        let k=this.getAttribute("data-pkey");
+        let prod=window._bannerProducts[k];
+        if(prod) openProduct(prod);
+      };
+
+      let img=document.createElement("img");
+      img.src=p.img;
+      img.alt=p.name||"";
+      img.style.cssText="width:100%;max-height:320px;object-fit:contain;border-radius:18px;background:#fff0f6;display:block;";
+
+      let overlay=document.createElement("div");
+      overlay.style.cssText="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(233,30,99,0.85));color:#fff;padding:12px 14px 10px;border-radius:0 0 18px 18px;pointer-events:none;";
+      overlay.innerHTML="<div style='font-size:13px;font-weight:600;line-height:1.3'>"+p.name+"</div><div style='font-size:14px;font-weight:700;margin-top:3px'>"+(p.price||"")+"</div>";
+
+      wrapper.appendChild(img);
+      wrapper.appendChild(overlay);
+      inner.insertBefore(wrapper,inner.querySelector(".dots"));
+    });
+
+    document.getElementById("heroSlider").style.display="block";
+    stopSlider();
+    startSlider();
+
+  }catch(e){ console.log("Product banner load error:",e); }
+}
+
+
+function truncateName(name){
+  let words=name.trim().split(/\s+/);
+  if(words.length<=5) return {short:name, full:name, truncated:false};
+  return {short:words.slice(0,5).join(" ")+"…", full:name, truncated:true};
+}
+
+// Global product store - onclick mein index use hoga, JSON.stringify nahi
+let _products = [];
+
+async function renderProducts(){
+  let pd=document.getElementById("products");
+  pd.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#ccc;padding:20px">Loading...</p>';
+  let search=document.getElementById("searchInput").value.toLowerCase();
+  let snap=await db.collection("products").get();
+  pd.innerHTML="";
+  _products=[];
+  let count=0;
+
+  snap.forEach(doc=>{
+    let p={...doc.data(), id:doc.id};
+    if(currentCategory!=="All"&&p.category!==currentCategory)return;
+    if(!p.name.toLowerCase().includes(search))return;
+
+    let idx=_products.length;
+    _products.push(p);
+
+    let tn=truncateName(p.name);
+    let nameHtml=tn.truncated
+      ? `<span class="product-name-short">${tn.short}</span>`
+      : `<span class="product-name-short">${tn.full}</span>`;
+
+    pd.innerHTML+=`
+    <div class="product-card">
+      ${p.trending==="yes"?'<div class="badge">🔥 Hot</div>':""}
+      <img src="${p.img}" alt="${p.name}" loading="lazy" onclick="openProduct(${idx})" style="cursor:pointer">
+      <h3 onclick="openProduct(${idx})">${nameHtml}</h3>
+      <div class="product-price">${p.price}</div>
+      <div class="btn-row">
+        <button class="btn" onclick="addToCartByIdx(${idx})">🛒 Cart</button>
+        <a href="${p.link||'#'}" target="_blank"><button class="btn">Buy Now</button></a>
+        ${isOwner?`<button class="btn" style="background:#c62828;font-size:10px" onclick="deleteProduct('${doc.id}')">🗑 Delete</button>`:""}
+      </div>
+    </div>`;
+    count++;
+  });
+
+  if(count===0){
+    pd.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#ccc;padding:30px">No products found 🌸</p>';
+  }
+  updateCartCount();
+}
+
+function addToCartByIdx(idx){
+  let p=_products[idx];
+  if(!p)return;
+  let f=cart.find(i=>i.name===p.name);
+  if(f)f.qty++;else cart.push({...p,qty:1});
+  saveCart();
+  let btns=document.querySelectorAll(".product-card");
+  // find the right button via event
+  let btn=event.target;
+  let orig=btn.innerText;
+  btn.innerText="✓ Added!";
+  setTimeout(()=>{btn.innerText=orig},1200);
+}
+renderProducts();
+updateCartCount();
+
+// ============================================
+//  SLIDER
+// ============================================
+function toggleSlider(){
+  sliderEnabled=!sliderEnabled;
+  localStorage.setItem("sliderEnabled",sliderEnabled);
+  let hs=document.getElementById("heroSlider");
+  let sb=document.getElementById("sliderBtn");
+  sb.innerText=sliderEnabled?"🚫 Slider":"🖼 Slider";
+  if(sliderEnabled){hs.style.display="block";startSlider();}
+  else{stopSlider();hs.style.display="none";}
+}
+function startSlider(){
+  let slides=document.querySelectorAll("#heroSlider .slide");
+  let db2=document.getElementById("dots");
+  db2.innerHTML="";
+  if(slides.length===0) return;
+  slides.forEach((s,i)=>{
+    let d=document.createElement("span");
+    d.className="dot"+(i===0?" active":"");
+    d.onclick=function(){showSlide(i)};
+    db2.appendChild(d);
+  });
+  showSlide(0);
+  clearInterval(slideTimer);
+  slideTimer=setInterval(function(){showSlide((slideIndex+1)%slides.length)},3000);
+}
+function showSlide(i){
+  let slides=document.querySelectorAll("#heroSlider .slide");
+  let dotEls=document.querySelectorAll(".dot");
+  slides.forEach(s=>s.classList.remove("active"));
+  dotEls.forEach(d=>d.classList.remove("active"));
+  if(slides[i]) slides[i].classList.add("active");
+  if(dotEls[i]) dotEls[i].classList.add("active");
+  slideIndex=i;
+}
+function stopSlider(){clearInterval(slideTimer)}
+
+if(sliderEnabled){
+  document.getElementById("heroSlider").style.display="block";
+  document.getElementById("sliderBtn").innerText="🚫 Slider";
+  startSlider();
+}
+
+// ============================================
+//  BANNER MANAGER
+// ============================================
+let pendingBanners = []; // naye upload kiye banners
+
+function openBannerManager(){
+  pendingBanners = [];
+  renderBannerPreviews();
+  document.getElementById("bannerModal").style.display="flex";
+}
+
+function handleBannerUpload(input){
+  let files = Array.from(input.files);
+  if(files.length + pendingBanners.length > 5){
+    alert("Maximum 5 banners allowed!");
+    return;
+  }
+  files.forEach(file => {
+    // Compress image before saving
+    compressImage(file, 1200, 0.75).then(compressed => {
+      pendingBanners.push(compressed);
+      renderBannerPreviews();
+    });
+  });
+  input.value = "";
+}
+
+// Image compress function - size km karta hai Firestore limit ke liye
+function compressImage(file, maxWidth, quality){
+  return new Promise(resolve => {
+    let r = new FileReader();
+    r.onload = e => {
+      let img = new Image();
+      img.onload = () => {
+        let canvas = document.createElement("canvas");
+        let scale = Math.min(1, maxWidth / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        let ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.src = e.target.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+function renderBannerPreviews(){
+  let list = document.getElementById("bannerPreviewList");
+  list.innerHTML = '<p style="color:#ccc;text-align:center;font-size:12px">Loading...</p>';
+  // Har alag doc se banners load karo
+  let promises = [];
+  for(let i=0; i<5; i++){
+    promises.push(
+      db.collection("settings").doc("banner_"+i).get()
+        .then(doc => doc.exists && doc.data().img ? {img: doc.data().img, order: i} : null)
+        .catch(() => null)
+    );
+  }
+  Promise.all(promises).then(results => {
+    let saved = results.filter(r => r !== null).sort((a,b)=>a.order-b.order).map(r=>r.img);
+    let all = [...saved, ...pendingBanners];
+    list.innerHTML = "";
+    if(all.length === 0){
+      list.innerHTML = '<p style="color:#ccc;text-align:center;font-size:12px">Koi banner nahi hai</p>';
+      return;
+    }
+    all.forEach((src, i) => {
+      let isNew = i >= saved.length;
+      list.innerHTML += `
+      <div style="display:flex;flex-direction:column;gap:6px;background:#fff0f6;border-radius:12px;padding:8px;border:1px solid #ffc1d6">
+        <img src="${src}" style="width:100%;height:100px;object-fit:contain;border-radius:10px;background:#fff">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:12px;color:#888">Banner ${i+1} ${isNew?'<span style="color:#e91e63;font-weight:600">(Naya)</span>':''}</span>
+          <button onclick="deleteBannerAt(${i})" style="background:#ffe6ef;border:none;cursor:pointer;font-size:13px;color:#e91e60;border-radius:8px;padding:3px 8px">🗑 Delete</button>
+        </div>
+      </div>`;
+    });
+  });
+}
+
+async function deleteBannerAt(index){
+  if(!confirm("Yeh banner delete karein?")) return;
+  // Sab banners load karo
+  let promises = [];
+  for(let i=0; i<5; i++){
+    promises.push(
+      db.collection("settings").doc("banner_"+i).get()
+        .then(doc => doc.exists && doc.data().img ? doc.data().img : null)
+        .catch(() => null)
+    );
+  }
+  let saved = (await Promise.all(promises)).filter(r => r !== null);
+  let all = [...saved, ...pendingBanners];
+
+  if(index < saved.length){
+    // Firebase wala delete karo
+    saved.splice(index, 1);
+    let batch = db.batch();
+    for(let i=0; i<5; i++){
+      let ref = db.collection("settings").doc("banner_"+i);
+      if(i < saved.length) batch.set(ref, {img: saved[i], order: i});
+      else batch.delete(ref);
+    }
+    await batch.commit();
+    loadBannersFromFirebase();
+  } else {
+    pendingBanners.splice(index - saved.length, 1);
+  }
+  renderBannerPreviews();
+}
+
+async function saveBanners(){
+  if(pendingBanners.length === 0){ alert("Koi naya banner select nahi kiya!"); return; }
+  try{
+    // Existing banners load karo
+    let existing = [];
+    for(let i=0; i<5; i++){
+      try{
+        let doc = await db.collection("settings").doc("banner_"+i).get();
+        if(doc.exists && doc.data().img) existing.push(doc.data().img);
+      } catch(e){}
+    }
+    // Merge
+    let merged = [...existing, ...pendingBanners].slice(0, 5);
+    // Har banner alag doc mein save karo (Firestore 1MB limit se bachao)
+    let batch = db.batch();
+    for(let i=0; i<5; i++){
+      let ref = db.collection("settings").doc("banner_"+i);
+      if(i < merged.length){
+        batch.set(ref, {img: merged[i], order: i});
+      } else {
+        batch.delete(ref);
+      }
+    }
+    await batch.commit();
+    pendingBanners = [];
+    alert("✅ Banners save ho gaye!");
+    closeModal("bannerModal");
+    loadBannersFromFirebase();
+  } catch(e){
+    alert("❌ Save nahi hua: " + e.message);
+  }
+}
+
+async function loadBannersFromFirebase(){
+  try{
+    let promises = [];
+    for(let i=0; i<5; i++){
+      promises.push(
+        db.collection("settings").doc("banner_"+i).get()
+          .then(doc => doc.exists && doc.data().img ? {img: doc.data().img, order: i} : null)
+          .catch(() => null)
+      );
+    }
+    let results = await Promise.all(promises);
+    let images = results.filter(r => r !== null).sort((a,b)=>a.order-b.order).map(r=>r.img);
+    if(images.length === 0) return;
+
+    let inner = document.querySelector("#heroSlider .slider-inner");
+    inner.querySelectorAll(".slide").forEach(s => s.remove());
+    images.forEach((src, i) => {
+      let img = document.createElement("img");
+      img.src = src;
+      img.className = "slide" + (i===0?" active":"");
+      img.alt = "Banner " + (i+1);
+      inner.insertBefore(img, inner.querySelector(".dots"));
+    });
+    if(sliderEnabled){ stopSlider(); startSlider(); }
+  } catch(e){ console.log("Banner load error:", e); }
+}
+
+// Page load pe banners load karo
+loadBannersFromFirebase();
+loadProductBanners();
+
+</script>
+
+</body>
+</html>
